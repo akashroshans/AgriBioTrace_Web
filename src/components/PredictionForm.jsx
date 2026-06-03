@@ -43,7 +43,24 @@ function SliderWithInput({ id, name, value, min, max, step, unit, onChange, isDa
   )
 }
 
-function PredictionForm({ formData, errors, onChange, onSubmit, onReset, onLoadSample, isLoading, isDark }) {
+function PredictionForm({
+  formData,
+  errors,
+  onChange,
+  onSubmit,
+  onReset,
+  onLoadSample,
+  onAutoFill,
+  isAutoFilling,
+  fieldStatus,
+  robotIp,
+  onRobotIpChange,
+  onUseRobot,
+  isRobotLoading,
+  robotStatus,
+  isLoading,
+  isDark,
+}) {
   const inputClasses = `w-full rounded-lg border px-3 py-2 text-sm outline-none transition focus:ring-2 ${
     isDark
       ? 'border-slate-600 bg-slate-800 text-slate-100 focus:ring-emerald-500'
@@ -52,6 +69,49 @@ function PredictionForm({ formData, errors, onChange, onSubmit, onReset, onLoadS
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
+      <div
+        className={`rounded-xl border p-3 ${
+          isDark ? 'border-emerald-700/50 bg-emerald-900/20' : 'border-emerald-300 bg-emerald-50'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={onAutoFill}
+          disabled={isAutoFilling}
+          className="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          {isAutoFilling ? 'Fetching field data…' : '📍 Auto-fill from field (location → UV + soil pH)'}
+        </button>
+        {fieldStatus && (
+          <p className={`mt-2 text-xs ${isDark ? 'text-emerald-200' : 'text-emerald-800'}`}>{fieldStatus}</p>
+        )}
+
+        <div className="mt-3 flex gap-2">
+          <input
+            type="text"
+            value={robotIp}
+            onChange={(event) => onRobotIpChange(event.target.value)}
+            placeholder="robot IP e.g. 192.168.4.1"
+            className={`w-32 flex-1 rounded-lg border px-2 py-2 text-xs outline-none transition focus:ring-2 ${
+              isDark
+                ? 'border-slate-600 bg-slate-800 text-slate-100 focus:ring-emerald-500'
+                : 'border-emerald-200 bg-white text-slate-800 focus:ring-emerald-300'
+            }`}
+          />
+          <button
+            type="button"
+            onClick={onUseRobot}
+            disabled={isRobotLoading}
+            className="whitespace-nowrap rounded-lg border border-emerald-500 px-3 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-70"
+          >
+            {isRobotLoading ? 'Reading…' : '🤖 Use robot sensors'}
+          </button>
+        </div>
+        {robotStatus && (
+          <p className={`mt-2 text-xs ${isDark ? 'text-emerald-200' : 'text-emerald-800'}`}>{robotStatus}</p>
+        )}
+      </div>
+
       <div>
         <Label htmlFor="film_type" title="Film Type" tooltip={TOOLTIP_MAP.film_type} />
         <select id="film_type" value={formData.film_type} onChange={(event) => onChange('film_type', event.target.value)} className={inputClasses}>

@@ -2,7 +2,8 @@ import axios from 'axios'
 
 const apiClient = axios.create({
   baseURL: 'https://risk-prediction-9ts7.onrender.com',
-  timeout: 20000,
+  // Render free tier cold-starts in ~30-50s when idle; 20s would time out the first call.
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json',
   },

@@ -8,6 +8,7 @@ function normalizeRiskLevel(rawRisk) {
 
 export function normalizePredictionResponse(responseData) {
   const degradationRaw =
+    responseData?.degradation_percent ??       // actual key returned by the /predict API
     responseData?.degradation_percentage ??
     responseData?.degradation ??
     responseData?.degradationPercent ??

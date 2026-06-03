@@ -1,6 +1,19 @@
 export const FILM_TYPES = ['PBAT', 'PLA', 'Starch-based']
 export const SOIL_TYPES = ['Sandy', 'Loamy', 'Clay']
 
+// Default field location for auto-fill (UV + soil pH) when browser geolocation is unavailable.
+export const DEFAULT_LOCATION = {
+  lat: 8.5574,
+  lng: 76.881,
+  label: 'UST Global, Technopark, Trivandrum',
+}
+
+// Fallback soil pH used when SoilGrids has no soil pixel (e.g. built-up land like the campus).
+export const DEFAULT_SOIL_PH = 6.5
+
+// Fallback temperature (°C) used when the weather API doesn't return a current value.
+export const DEFAULT_TEMPERATURE_C = 30
+
 export const INITIAL_FORM_DATA = {
   film_type: 'PBAT',
   soil_ph: 6.2,
